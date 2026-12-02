@@ -9,7 +9,7 @@ uv sync --all-extras
 
 # See the available tasks
 uv run calcipy
-# Or use a local 'run' file (so that 'calcipy' can be extended)
+# Or use the local `run` file, which can extend calcipy
 ./run
 
 # Run the default task list (lint, auto-format, test coverage, etc.)
@@ -21,7 +21,7 @@ uv run calcipy
 
 ### Maintenance
 
-Dependency upgrades can be accomplished with:
+Upgrade dependencies with:
 
 ```sh
 uv lock --upgrade
@@ -75,7 +75,7 @@ PyPI: https://pypi.org/manage/project/corallium/settings/publishing/
 
 ### Manual Publishing
 
-For emergency manual publish:
+To publish by hand:
 
 ```sh
 export UV_PUBLISH_TOKEN=pypi-...
