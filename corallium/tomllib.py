@@ -1,11 +1,6 @@
-"""Export tomllib compatibility layer for Python 3.9+."""
+"""Re-export the standard library tomllib."""
 
-# TODO: Remove when dropping 3.10!
-
-try:
-    import tomllib  # type: ignore[import-not-found] # pyright: ignore[reportAttributeAccessIssue]  # ty: ignore[unresolved-import]
-except ModuleNotFoundError:  # pragma: no cover
-    import tomli as tomllib  # type: ignore[import-not-found,attr-defined,unused-ignore] # pyright: ignore[reportAttributeAccessIssue]
+import tomllib
 
 TOMLDecodeError = tomllib.TOMLDecodeError
 
