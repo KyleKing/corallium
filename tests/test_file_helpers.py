@@ -167,14 +167,7 @@ def test_get_tool_versions_raises_when_no_file(tmp_path):
     ('text', 'expected'),
     [
         ('a  \nb\t \n  c\n', 'a\nb\t\n  c\n'),
-        pytest.param(
-            'a  \r\nb \r\n',
-            'a\r\nb\r\n',
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason='read_text translates CRLF to LF, so the documented CRLF preservation never happens',
-            ),
-        ),
+        ('a  \r\nb \r\n', 'a\r\nb\r\n'),
     ],
 )
 def test_trim_trailing_whitespace_keeps_line_endings_and_tabs(tmp_path, text: str, expected: str):
