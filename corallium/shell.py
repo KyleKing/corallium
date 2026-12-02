@@ -154,7 +154,7 @@ async def _capture_shell_async(cmd: str, *, cwd: Path | None = None, start_time:
 async def capture_shell_async(
     cmd: str,
     *,
-    timeout: int | None = 120,
+    timeout: int | None = 120,  # ruff:ignore[async-function-with-timeout]
     cwd: Path | None = None,
     validate_cmd: bool = False,
 ) -> str:

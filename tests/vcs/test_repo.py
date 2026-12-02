@@ -72,7 +72,10 @@ def test_get_repo_metadata_returns_none_outside_repo(tmp_path: Path):
 @pytest.mark.parametrize(
     ('raw', 'expected'),
     [
-        ('origin https://github.com/user/repo\nupstream https://github.com/other/repo\n', 'https://github.com/user/repo'),
+        (
+            'origin https://github.com/user/repo\nupstream https://github.com/other/repo\n',
+            'https://github.com/user/repo',
+        ),
         ('upstream https://github.com/other/repo\norigin https://gitlab.com/u/r\n', 'https://gitlab.com/u/r'),
         ('upstream https://github.com/other/repo\n', ''),
         (None, ''),

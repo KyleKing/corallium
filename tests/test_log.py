@@ -50,6 +50,7 @@ def test_configure_logger_new(log):
     logger.warning('WARNING')
     logger.error('ERROR')
 
+    expected_exc = ''
     try:
         _ = 1 // 0
     except Exception as exc:

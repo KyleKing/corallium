@@ -7,14 +7,14 @@ from enum import Enum
 from pathlib import Path
 
 
-class VcsKind(str, Enum):
+class VcsKind(str, Enum):  # ruff:ignore[replace-str-enum]
     """Version control system kind."""
 
     GIT = 'git'
     JUJUTSU = 'jj'
 
 
-class ForgeKind(str, Enum):
+class ForgeKind(str, Enum):  # ruff:ignore[replace-str-enum]
     """Source forge kind."""
 
     BITBUCKET = 'bitbucket'
