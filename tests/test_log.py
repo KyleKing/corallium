@@ -53,6 +53,7 @@ def test_configure_logger_new(log):
     try:
         _ = 1 // 0
     except Exception as exc:
+        expected_exc = str(exc)
         logger.exception('EXCEPTION')
         logger.warning('Attached Exception', exc_info=exc)  # log.events[7]
 
@@ -74,9 +75,7 @@ def test_configure_logger_new(log):
         'level': 'info',
         'var': 1,
     }
-    assert str(log.events[7].pop('exc_info')) == str(
-        ZeroDivisionError('integer division or modulo by zero'),
-    )
+    assert str(log.events[7].pop('exc_info')) == expected_exc
     assert log.events[7] == {
         '_is_text': False,
         '_this_level': 30,
