@@ -333,14 +333,14 @@ def trim_trailing_whitespace(pth: Path) -> None:
 
     Preserves the original line ending style (LF or CRLF).
     """
-    text = pth.read_text(encoding='utf-8')
+    text = pth.read_bytes().decode('utf-8')
     # Detect line ending style
     has_crlf = '\r\n' in text
     line_break = '\r\n' if has_crlf else '\n'
 
     # Strip trailing spaces from each line
     stripped = [line.rstrip(' ') for line in text.split(line_break)]
-    pth.write_text(line_break.join(stripped), encoding='utf-8')
+    pth.write_bytes(line_break.join(stripped).encode('utf-8'))
 
 
 # ----------------------------------------------------------------------------------------------------------------------
