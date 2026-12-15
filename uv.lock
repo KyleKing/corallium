@@ -270,7 +270,7 @@ wheels = [
 
 [[package]]
 name = "corallium"
-version = "2.4.0"
+version = "2.4.1"
 source = { editable = "." }
 default-groups = ["dev", "template"]
 dependencies = [
