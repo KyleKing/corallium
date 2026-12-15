@@ -1,4 +1,14 @@
-## Unreleased
+## 2.4.1 (2026-12-14)
+
+### Fix
+
+- satisfy ruff 0.17 and mypy on the 3.11 floor
+- **deps**: raise locked packages past open Dependabot advisories and bump doneram to v3.2.2
+- **deps**: bump gitpython to 3.1.61
+
+### Refactor
+
+- drop the tomli fallback now that Python 3.10 is unsupported
 
 ## 2.4.0 (2026-07-29)
 
