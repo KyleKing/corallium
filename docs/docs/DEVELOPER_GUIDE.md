@@ -19,6 +19,8 @@ uv run calcipy
 ./run lint.fix test
 ```
 
+Write `docs/docs/CODE_TAG_SUMMARY.md` (gitignored, built by the docs workflow) with `./run tags`.
+
 ### Maintenance
 
 Upgrade dependencies with:
@@ -86,6 +88,7 @@ uv publish
 ## Current Status
 
 <!-- {cts} COVERAGE -->
+
 | File                                                      | Statements | Missing | Excluded | Coverage |
 |-----------------------------------------------------------|-----------:|--------:|---------:|---------:|
 | `corallium/__init__.py`                                   | 6          | 0       | 0        | 100.0%   |
@@ -116,4 +119,5 @@ uv publish
 | **Totals**                                                | 1043       | 126     | 55       | 85.0%    |
 
 Generated on: 2026-09-02
+
 <!-- {cte} -->
