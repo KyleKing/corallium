@@ -34,27 +34,23 @@ uv sync --all-extras
 
 Publishing is automated via GitHub Actions using PyPI Trusted Publishing. Pushing the tag triggers it.
 
-`./run release` stops at the local tag. Nothing reaches PyPI until you push, which keeps the irreversible step a deliberate one.
+The maintainer works trunk-based on `main` and releases from a local checkout, so a push alone publishes nothing. Contributors other than the maintainer fork the repository and open a pull request.
 
 ```sh
-./run release                       # Bumps the version and tags it
-./run release --suffix=rc           # For pre-releases
-python -m commitizen changelog      # See the follow-up below; not yet automatic here
-mv CHANGELOG.md docs/docs/CHANGELOG.md
-git add docs/docs/CHANGELOG.md
-git commit -m 'docs: update changelog'
-git push origin main --follow-tags  # Triggers the publish
+./run release              # bump the version, tag, and write the changelog
+./run release --suffix=rc  # For pre-releases
+
+git commit -am "docs: update changelog"
+git push --follow-tags     # publishes, because the tag triggers the workflow
 ```
+
+`./run release` never pushes. The changelog has to follow the tag to cover it, so it is left uncommitted for you to review.
 
 Confirm the version landed by checking the index, which is not cached the way the JSON endpoint is:
 
 ```sh
 curl -s -H 'Accept: application/vnd.pypi.simple.v1+json' https://pypi.org/simple/corallium/ | jq -r '.versions[-1]'
 ```
-
-### Known follow-ups
-
-The changelog steps above are manual only because this project pins `calcipy>=6.0.1`. calcipy 6.1.0rc0 regenerates the changelog as part of `./run release`, writing it straight to `docs/docs/CHANGELOG.md` after the tag exists so the entry carries the new version instead of filing it under `Unreleased`. uv skips prereleases by default, so picking that up means allowing the prerelease or waiting for 6.1.0 final. Once it lands, drop the `commitizen changelog` and `mv` lines and keep the commit.
 
 ### Initial Setup
 
