@@ -4,20 +4,20 @@ requires = ["uv_build>=0.9.26,<2.0"]
 
 [dependency-groups]
 dev = [
-  'pytest-asyncio>=0.24.0',
-  'pytest-structlog>=1.1',
-  'pytest-subprocess>=1.5.2',
-  'structlog>=24.4.0',
-  'syrupy>=5.1.0',
-  'types-psutil>=6.0.0.20240901',
-  'types-pyyaml>=6.0.12.20240917',
+  'pytest-asyncio>=1.5.0',
+  'pytest-structlog>=1.2',
+  'pytest-subprocess>=1.6.0',
+  'structlog>=26.1.0',
+  'syrupy>=8.0.2',
+  'types-psutil>=7.2.2.20261223',
+  'types-pyyaml>=6.0.12.20261230',
 ]
 # Template-owned: `copier update` rewrites this group.
 # Add project dependencies to `dev` above or to `[project].dependencies`.
 # Keep these comments so project edits above merge cleanly.
 template = [
   "calcipy[recommended]>=8.0.1",
-  "corallium>=2.2.0",
+  "corallium>=2.4.1",
   "pyright>=1.1.414",
 ]
 
@@ -35,9 +35,9 @@ classifiers = [
   "Programming Language :: Python :: 3.15",
 ] # https://pypi.org/classifiers/
 dependencies = [
-  'beartype>=0.19.0',
-  'rich>=13.9.2',
-  'typing-extensions>=4.12.2',
+  'beartype>=0.23.1',
+  'rich>=15.0.0',
+  'typing-extensions>=4.16.0',
 ]
 description = "Shared functionality for the calcipy-ecosystem"
 keywords = ["calcipy_template"]
